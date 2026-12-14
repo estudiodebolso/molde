@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#e8dcc0; overflow:hidden; font-family:'Lora',serif; }
+    .abs { position:absolute; }
+    .papel1 { left:8%; top:18%; width:60%; height:30%; background:#ffd166; clip-path:polygon(2% 8%, 96% 0%, 100% 92%, 6% 100%);
+      filter:drop-shadow(4px 8px 0 rgba(0,0,0,.2)); }
+    .papel2 { left:30%; top:42%; width:62%; height:26%; background:#8b5cf6; clip-path:polygon(0% 4%, 94% 0%, 100% 96%, 4% 100%);
+      filter:drop-shadow(4px 8px 0 rgba(0,0,0,.2)); display:flex; align-items:center; justify-content:center; }
+    .papel3 { left:10%; top:66%; width:50%; height:16%; background:#fff; clip-path:polygon(3% 0%, 100% 6%, 97% 100%, 0% 94%);
+      filter:drop-shadow(3px 6px 0 rgba(0,0,0,.18)); }
+    .manuscrita { font-family:'Caveat',cursive; font-size:64px; color:#2a1a00; }
+    .texto { color:#fff; font-size:44px; font-weight:700; text-align:center; padding:0 30px; }
+    .small { color:#2a1a00; font-size:32px; text-align:center; width:100%; padding-top:6%; }
+  </style>
+  <div id="root" data-composition-id="s00" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="abs papel1" id="s00-p1" style="display:flex;align-items:center;justify-content:center;transform:rotate(-3deg);">
+      <span class="manuscrita">colagem!</span>
+    </div>
+    <div class="abs papel2" id="s00-p2" style="transform:rotate(2deg);"><div class="texto">recorte<br>animado</div></div>
+    <div class="abs papel3" id="s00-p3" style="transform:rotate(-2deg);"><div class="small">cada peca, uma cor</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.5;
+    tl.fromTo("#s00-p1", { y: -400, rotation: -18, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.0);
+    tl.to("#s00-p1", { rotation: -1, duration: 0.18, ease: "power1.inOut" }, 0.5);
+    tl.to("#s00-p1", { rotation: -3, duration: 0.18, ease: "power1.inOut" }, 0.68);
+    tl.fromTo("#s00-p2", { x: -500, rotation: -10, opacity: 0 }, { x: 0, rotation: 2, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s00-p3", { y: 300, rotation: 10, opacity: 0 }, { y: 0, rotation: -2, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.8);
+    window.__timelines["s00"] = tl;
+  </script>
+</template>

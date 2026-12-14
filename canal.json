@@ -1,0 +1,49 @@
+{
+  "_leia": "Configuração do seu canal. O Claude lê este arquivo antes de escrever qualquer roteiro ou cena. Edite os campos abaixo com a sua ideia de canal — não precisa saber programar, é só preencher.",
+
+  "nicho": "descreva aqui o tema do canal (ex.: curiosidades de história, finanças pessoais, ciência do dia a dia)",
+  "idioma": "pt-BR",
+  "formato": {
+    "padrao": "vertical",
+    "_opcoes": ["vertical", "horizontal"],
+    "_tamanhos": { "vertical": "1080x1920 (Shorts/Reels/TikTok)", "horizontal": "1920x1080 (YouTube, vídeo longo)" },
+    "_nota": "Formato PADRÃO do canal (fps sempre 30). 'vertical' é Shorts/Reels/TikTok; 'horizontal' é YouTube longo. Dá pra pedir um vídeo no outro formato sem mudar isso aqui: escreva 'formato: horizontal' (ou vertical) no topo do roteiro.md daquele vídeo — o Claude e os scripts (scripts/formato.py) respeitam o campo do episódio antes deste padrão. Não escreva largura/altura na mão em lugar nenhum."
+  },
+
+  "voz": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Algieba",
+    "estilo": "Brazilian Portuguese. Natural, warm narration for short videos. Clear diction, confident pace, a little energy on the hook, never robotic or theatrical.",
+    "_nota": "A lista de vozes do Gemini TTS está no Google AI Studio (aba Áudio/TTS). Troque 'voice' pelo nome exato de lá. O 'estilo' é a instrução de atuação — pode reescrever à vontade, mas mantenha 'Brazilian Portuguese.' como primeira frase."
+  },
+
+  "estilo_visual": "texto-vivo",
+  "_estilos_disponiveis": ["2.5d", "cartoon", "recorte", "pixel-art", "texto-vivo", "massinha"],
+
+  "cores": {
+    "fundo": "#120a2e",
+    "primaria": "#8b5cf6",
+    "destaque": "#ffd166",
+    "texto": "#ffffff",
+    "_nota": "Cores do seu canal (hex). Usadas pelos templates de estilo e pela legenda. Troque pelas cores da sua marca."
+  },
+
+  "personagem": {
+    "nome": "",
+    "descricao": "descreva o seu personagem em 2-3 frases: espécie/forma, cores, um traço marcante (ex.: 'uma lanterna robótica azul, com um olho só e uma antena que pisca quando fala'). O Claude usa essa descrição para desenhar o personagem em CSS/SVG dentro do estilo escolhido — sempre do seu jeito, nunca igual ao de outro aluno.",
+    "_nota": "Pode deixar vazio se o seu canal não tiver mascote (ex.: canal de texto/dados)."
+  },
+
+  "legendas": {
+    "ativas": true,
+    "modo": "palavra_por_palavra",
+    "posicao": "inferior",
+    "_nota": "Toda produção sai com legenda queimada no vídeo, palavra por palavra (gerada automaticamente pelos scripts a partir da voz). Não precisa pedir."
+  },
+
+  "musica": {
+    "pasta": "scripts/musicas",
+    "credito_obrigatorio": true,
+    "_nota": "Coloque faixas livres de direitos (ex.: Incompetech/Kevin MacLeod, YouTube Audio Library, Pixabay Music) em scripts/musicas/ e registre o crédito em scripts/musicas/CREDITOS.md. O montar_video.py só usa música que tiver crédito registrado."
+  }
+}

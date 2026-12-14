@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:radial-gradient(ellipse 120% 90% at 50% 70%, #241454 0%, #120a2e 70%); overflow:hidden; font-family:'Poppins',sans-serif; }
+    .abs { position:absolute; }
+    #s01-cam { transform-origin:50% 50%; }
+    .card2 { left:10%; top:40%; width:80%; height:28%; border-radius:40px; background:linear-gradient(160deg,#ffd166,#f2a71b); filter:drop-shadow(0 30px 40px rgba(0,0,0,.5)); display:flex; align-items:center; justify-content:center; }
+    .texto { color:#1a0f3d; font-size:56px; font-weight:800; text-align:center; padding:0 40px; }
+    .sub { position:absolute; left:0; top:20%; width:100%; text-align:center; color:#fff; font-size:40px; font-weight:600; opacity:.85; }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="abs" id="s01-cam" style="left:-4%;top:-4%;width:108%;height:108%;">
+      <div class="abs card2" id="s01-card"><div class="texto">Camadas + sombra = profundidade</div></div>
+    </div>
+    <div class="sub" id="s01-sub">estilo 2.5D</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.0;
+    tl.set("#s01-cam", { scale: 1.05 }, 0);
+    tl.to("#s01-cam", { scale: 1.0, duration: D, ease: "power1.inOut" }, 0);
+    tl.fromTo("#s01-card", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 0.1);
+    tl.fromTo("#s01-sub", { opacity: 0 }, { opacity: .85, duration: 0.4 }, 0.5);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

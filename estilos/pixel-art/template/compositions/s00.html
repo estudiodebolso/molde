@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#1a1030; overflow:hidden; font-family:'Press Start 2P',monospace; image-rendering:pixelated; }
+    .abs { position:absolute; }
+    .ceu { left:0; top:0; width:100%; height:55%; background:#2d1b5e; }
+    .faixa { left:0; width:100%; height:6%; }
+    .chao { left:0; bottom:0; width:100%; height:22%; background:#3a2a1a; }
+    .px { position:absolute; width:64px; height:64px; background:#ffd166; image-rendering:pixelated; }
+    .titulo { position:absolute; left:0; top:12%; width:100%; text-align:center; color:#ffd166; font-size:46px; line-height:1.6; text-shadow:4px 4px 0 #000; }
+    .sub { position:absolute; left:0; bottom:28%; width:100%; text-align:center; color:#fff; font-size:30px; }
+  </style>
+  <div id="root" data-composition-id="s00" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="abs ceu"></div>
+    <div class="abs faixa" style="top:20%;background:#432a7a;"></div>
+    <div class="abs faixa" style="top:40%;background:#5c3aa0;"></div>
+    <div class="abs chao"></div>
+    <div class="titulo">ESTILO<br>PIXEL ART</div>
+    <div class="abs px" id="s00-px" style="left:480px;top:900px;"></div>
+    <div class="sub">8-bit, cores chapadas</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.0;
+    // movimento em saltos de 64px (grid), ease none (linear/stepped)
+    const passos = [0, -64, -128, -64, 0, 64, 128, 64, 0];
+    for (let i = 0; i < passos.length; i++) {
+      tl.set("#s00-px", { y: passos[i] - 200 }, i * (D / passos.length));
+    }
+    // "blink" tipo jogo antigo, em saltos de opacidade (nao fade continuo)
+    for (let i = 0; i < 6; i++) {
+      tl.set("#s00-px", { opacity: i % 2 === 0 ? 1 : 0.4 }, i * 0.3 + 0.1);
+    }
+    window.__timelines["s00"] = tl;
+  </script>
+</template>

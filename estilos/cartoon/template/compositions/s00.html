@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#ffb23e; overflow:hidden; font-family:'Baloo 2',sans-serif; }
+    .abs { position:absolute; }
+    #s00-blob { left:28%; top:34%; width:44%; height:40%; border-radius:50%; background:#ff5b5b; border:14px solid #2a1400;
+      display:flex; align-items:center; justify-content:center; }
+    .eye { position:absolute; width:46px; height:46px; background:#2a1400; border-radius:50%; top:38%; }
+    .eye.l { left:30%; } .eye.r { left:60%; }
+    .boca { position:absolute; left:34%; top:62%; width:32%; height:40px; border-radius:0 0 40px 40px; background:#2a1400; }
+    .titulo { position:absolute; left:0; top:8%; width:100%; text-align:center; color:#2a1400; font-size:78px; font-weight:800; text-shadow:4px 4px 0 #fff6d8; }
+    .sub { position:absolute; left:0; bottom:10%; width:100%; text-align:center; color:#2a1400; font-size:46px; font-weight:700; }
+  </style>
+  <div id="root" data-composition-id="s00" data-width="1080" data-height="1920" data-layout-allow-overflow>
+    <div class="titulo">BOING!</div>
+    <div class="abs" id="s00-blob">
+      <div class="abs eye l" id="s00-eyeL"></div>
+      <div class="abs eye r" id="s00-eyeR"></div>
+      <div class="abs boca" id="s00-boca"></div>
+    </div>
+    <div class="sub" id="s00-sub">gags fisicas, cores vivas</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const D = 5.5;
+    // antecipacao: agacha
+    tl.set("#s00-blob", { scaleX: 1, scaleY: 1, y: 0 }, 0);
+    tl.to("#s00-blob", { scaleX: 1.15, scaleY: 0.78, y: 30, duration: 0.18, ease: "power2.out" }, 0.3);
+    // salto com overshoot
+    tl.to("#s00-blob", { scaleX: 0.88, scaleY: 1.22, y: -220, duration: 0.32, ease: "power3.out" }, 0.48);
+    tl.to("#s00-blob", { scaleX: 1.1, scaleY: 0.85, y: 0, duration: 0.3, ease: "bounce.out" }, 0.8);
+    tl.to("#s00-blob", { scaleX: 1, scaleY: 1, duration: 0.2, ease: "elastic.out(1,0.4)" }, 1.1);
+    tl.fromTo("#s00-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 1.4);
+    window.__timelines["s00"] = tl;
+  </script>
+</template>
